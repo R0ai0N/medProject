@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+<!-- вот эти скобочки в почти каждом html - это наследуется от чего-то, например base.html -->
+{% block main %}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8 col-xl-7">
+
+        <div class="text-center mb-4">
+            <!-- сначала сделала text-primary - потом смотрю как то однотонно, и пришла к такому варианту -->
+            <h1 class="fw-bold text-danger">
+                <i class="bi bi-calendar-check me-3"></i>Запись на приём
+            </h1>
+            <p class="lead text-muted">
+                Оставьте заявку, и наш администратор свяжется с вами для уточнения удобного времени.
+            </p>
+        </div>
+
+        <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+
+            <div class="card-header bg-primary text-white p-4 border-0">
+                <div class="d-flex align-items-center">
+                    <i class="bi bi-telephone-inbound display-6 me-3"></i>
+                    <div>
+                        <h4 class="mb-1 fw-bold">Быстрая заявка</h4>
+                        <p class="mb-0 opacity-75">Заполнение займет не более 1 минуты</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-body p-4 p-md-5 bg-white">
+
+                <form method="post" action="">
+                    {% csrf_token %}
+                    <!-- защита Django для форм -->
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+                            <label for="firstName" class="form-label fw-bold text-dark">
+                                <i class="bi bi-person me-1 text-primary"></i>Имя
+                            </label>
+                            <input type="text"
+                                   class="form-control form-control-lg rounded-3 fs-6"
+                                   id="firstName"
+                                   name="first_name"
+                                   placeholder="Введите ваше имя"
+                                   required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="lastName" class="form-label fw-bold text-dark">
+                                <i class="bi bi-person me-1 text-primary"></i>Фамилия
+                            </label>
+                            <input type="text"
+                                   class="form-control form-control-lg rounded-3 fs-6"
+                                   id="lastName"
+                                   name="last_name"
+                                   placeholder="Введите вашу фамилию"
+                                   required>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="phone" class="form-label fw-bold text-dark">
+                                <i class="bi bi-telephone me-1 text-primary"></i>Номер телефона
+                            </label>
+                            <input type="tel"
+                                   class="form-control form-control-lg rounded-3 fs-6"
+                                   id="phone"
+                                   name="phone"
+                                   placeholder="+998 00 000-00-00"
+                                   required>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="category" class="form-label fw-bold text-dark">
+                                <i class="bi bi-hospital me-1 text-primary"></i>Специальность врача
+                            </label>
+                            <select class="form-select form-select-lg rounded-3 fs-6" id="category" name="category" required>
+                                <option value="" selected disabled>Выберите направление...</option>
+                                {% for cat in categories %}
+                                    <option value="{{ cat.pk }}">{{ cat.title }}</option>
+                                {% empty %}
+                                    <option value="">Терапевт / Общий прием</option>
+
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <hr class="my-4 text-secondary opacity-25">
+
+                    <div class="alert alert-light border-0 bg-light rounded-3 d-flex align-items-center mb-4">
+                        <i class="bi bi-shield-check fs-3 text-success me-3"></i>
+                        <small class="text-muted">
+                            Мы гарантируем конфиденциальность ваших персональных данных.
+                            Оператор перезвонит вам в течение 15 ~ 30 минут в рабочее время.
+                        </small>
+                    </div>
+
+                    <!-- ответ на вопрос, почему чуть ли не на каждом html файлах у меня использована
+                     хотя бы 1 раз команды shadow-... - я просто как то визуально хотела сделать карточки чуть
+                     отделённее, что бы в глаза бросились карточки с вопросом о заполнении и тд,
+                     такая же логика и в остальных html файлах, просто в шохмед они такие особенно
+                     на главном там -->
+
+                    <button type="submit" class="btn btn-success btn-lg w-100 rounded-3 py-3 fw-bold shadow-sm">
+                        <i class="bi bi-send-fill me-2"></i>Отправить заявку
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+{% endblock main %}
+
+

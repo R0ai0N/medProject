@@ -1,0 +1,152 @@
+{% extends 'base.html' %}
+
+{% block main %}
+
+<div class="row justify-content-center">
+    <div class="col-lg-11">
+
+        <div class="text-center mb-5">
+            <h1 class="fw-bold text-danger">
+                <i class="bi bi-chat-square-quote me-2"></i>Отзывы пациентов
+            </h1>
+            <p class="lead text-muted">
+                Нам важно ваше мнение! Оставить отзыв могут только пациенты, проходившие приём в клинике DragonMed.
+            </p>
+        </div>
+
+        {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show rounded-3 shadow-sm mb-4"
+             role="alert">
+            {% if message.tags == 'error' %}
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            {% else %}
+            <i class="bi bi-check-circle-fill me-2"></i>
+            {% endif %}
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endfor %}
+        {% endif %}
+
+        <div class="row g-4">
+
+            <div class="col-lg-5">
+                <div class="card border-0 shadow-lg rounded-4 overflow-hidden sticky-lg-top"
+                     style="top: 90px; z-index: 10;">
+
+                    <div class="card-header bg-primary text-white p-4 border-0">
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-pencil-square display-6 me-3"></i>
+                            <div>
+                                <h4 class="mb-1 fw-bold">Оставить отзыв</h4>
+                                <p class="mb-0 opacity-75">Поделитесь впечатлением о визите</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-body p-4 bg-white">
+                        <form method="post" action="">
+                            {% csrf_token %}
+
+                            <div class="mb-3">
+                                <label for="{{ form.first_name.id_for_label }}" class="form-label fw-bold text-dark">
+                                    <i class="bi bi-person me-1 text-primary"></i>Ваше имя
+                                </label>
+                                {{ form.first_name }}
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="{{ form.last_name.id_for_label }}" class="form-label fw-bold text-dark">
+                                    <i class="bi bi-person me-1 text-primary"></i>Ваша фамилия
+                                </label>
+                                {{ form.last_name }}
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="{{ form.rating.id_for_label }}" class="form-label fw-bold text-dark">
+                                    <i class="bi bi-star-fill me-1 text-warning"></i>Ваша оценка
+                                </label>
+                                {{ form.rating }}
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="{{ form.text.id_for_label }}" class="form-label fw-bold text-dark">
+                                    <i class="bi bi-chat-text me-1 text-primary"></i>Текст отзыва
+                                </label>
+                                {{ form.text }}
+                            </div>
+
+                            <div class="alert alert-light border-0 bg-light rounded-3 d-flex align-items-center my-3">
+                                <i class="bi bi-info-circle fs-4 text-primary me-2"></i>
+                                <small class="text-muted">
+                                    Имя и фамилия автоматически сверяются с журналом записей на приём.
+                                </small>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-lg w-100 rounded-3 py-2 fw-bold shadow-sm">
+                                <i class="bi bi-send-fill me-2"></i>Опубликовать
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- отзывы sqlite3 -->
+            <div class="col-lg-7">
+                <div class="d-flex align-items-center justify-content-between mb-4">
+                    <h3 class="fw-bold text-info mb-0">Все отзывы</h3>
+                    <span class="badge bg-primary fs-6 rounded-pill px-3 py-2">
+                        Всего: {{ reviews|length }}
+                    </span>
+                </div>
+
+                {% if reviews %}
+                {% for review in reviews %}
+                <div class="card border-0 shadow-sm rounded-4 mb-3 p-4 bg-white">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div class="d-flex align-items-center">
+                            <!-- круглишок из первых букв имени и фамилии -->
+                            <div class="bg-primary bg-gradient text-white rounded-circle d-flex align-items-center justify-content-center me-3 fw-bold fs-5 shadow-sm"
+                                 style="width: 50px; height: 50px; min-width: 50px;">
+                                {{ review.first_name|first }}{{ review.last_name|first }}
+                            </div>
+                            <div>
+                                <h5 class="fw-bold mb-0 text-dark">{{ review.first_name }} {{ review.last_name }}</h5>
+                                <small class="text-muted">
+                                    <i class="bi bi-clock me-1"></i>{{ review.created_at|date:"d.m.Y H:i" }}
+                                </small>
+                            </div>
+                        </div>
+                        <span class="badge bg-warning text-dark fs-6 px-3 py-2 rounded-pill fw-bold shadow-sm">
+                                    ⭐ {{ review.rating }}/5
+                                </span>
+                    </div>
+
+                    <p class="card-text text-secondary mb-0 lead fs-6">
+                        {{ review.text }}
+                    </p>
+                </div>
+                {% endfor %}
+                {% else %}
+                <!-- если пусто -->
+                <div class="card border-0 shadow-sm rounded-4 p-5 text-center bg-white">
+                    <i class="bi bi-chat-left-dots display-3 text-muted mb-3 d-block"></i>
+                    <h4 class="fw-bold text-dark">Пока нет отзывов</h4>
+                    <p class="text-muted mb-0">
+                        Будьте первым, кто поделится своим мнением о нашей клинике!
+                    </p>
+                </div>
+
+                {% endif %}
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+{% endblock main %}
+
+

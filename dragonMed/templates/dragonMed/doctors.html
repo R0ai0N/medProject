@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block main %}
+
+<div class="text-center mb-5">
+    <h1 class="fw-bold text-danger">
+        <i class="bi bi-people-fill me-2"></i>Наши специалисты
+    </h1>
+    <p class="lead text-muted">
+        Высококвалифицированные врачи клиники DragonMed готовы оказать вам помощь
+    </p>
+</div>
+
+<!-- проверка на действительность, есть врач или его в целом нету -->
+{% if doctors %}
+    <div class="row g-4">
+        {% for doctor in doctors %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm border-0 rounded-4 overflow-hidden">
+
+                    {% if doctor.photo %}
+
+                        <img src="{{ doctor.photo.url }}"
+                             class="card-img-top object-fit-cover"
+                             style="height: 280px;"
+                             alt="{{ doctor.full_name }}">
+                    {% else %}
+
+                        <div class="bg-secondary text-white d-flex align-items-center justify-content-center" style="height: 250px;">
+                            <i class="bi bi-person-fill display-1"></i>
+                        </div>
+
+                    {% endif %}
+
+                    <div class="card-body d-flex flex-column p-4">
+                        <!-- rounded-pill - в форме таблетки круглые бока -->
+                        <span class="badge bg-primary-subtle text-primary fw-bold mb-2 align-self-start px-3 py-2 rounded-pill">
+                            <i class="bi bi-patch-check me-1"></i>{{ doctor.category.title }}
+                        </span>
+                        <h4 class="card-title fw-bold text-dark mt-1">
+                            {{ doctor.full_name }}
+                        </h4>
+                        <p class="text-muted mb-3">
+                            <i class="bi bi-briefcase me-1 text-primary"></i>
+                            Стаж работы: <strong>{{ doctor.work_experience }} лет</strong>
+                        </p>
+                        <p class="card-text text-secondary mb-4 flex-grow-1">
+                            {{ doctor.descr|truncatewords:20 }}
+                        </p>
+                        <a href="{% url 'doctor' doctor.pk %}" class="btn btn-outline-primary rounded-3 w-100 fw-bold">
+                            Подробнее о враче <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+
+<!-- если не добавлено ни единого врача срабатывает else -->
+    <div class="alert alert-info text-center my-5 py-4 rounded-4 shadow-sm" role="alert">
+        <i class="bi bi-info-circle display-4 d-block mb-3"></i>
+        <h4>Список врачей временно пуст</h4>
+        <p class="mb-0">Мы обновляем информацию на сайте. Пожалуйста, зайдите позже.</p>
+    </div>
+
+{% endif %}
+
+{% endblock main %}
+
+

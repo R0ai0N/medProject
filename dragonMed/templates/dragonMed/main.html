@@ -1,0 +1,197 @@
+<!-- {% - мост между py и html -->
+{% extends 'base.html' %}
+{% load static %}
+
+{% block main %}
+
+<!-- решила сделать в main покрасивее т.к base был не вариантом, как в главной стр презентация о клинике -->
+<div class="row align-items-center mb-5 py-3">
+    <!-- py3 - y по вертикали, что бы не липло к границам сетки -->
+    <div class="col-lg-6 mb-4 mb-lg-0">
+        <!-- col-lg-6 - команда для десктоп версий сама по себе сетка из 12 частей, он берёт лишь 6 из них
+        text-primary not text-danger как в остальных, т.к чуть уродливее с красным выглядит-->
+        <h1 class="display-4 fw-bold text-primary">
+            <!--display-4 - команда для стандартного заголовка баннер вариант <h1> -->
+            <i class="bi bi-hospital me-2"></i>DragonMed
+            <!--<i с bi bi> - для иконок bootstrap4ru-->
+        </h1>
+        <h4 class="text-secondary mb-4">
+            Современный медицинский центр в Ташкенте
+        </h4>
+        <p class="lead text-muted mb-4">
+            Мы объединяем современные технологии, профессионализм врачей
+            и индивидуальный подход к каждому пациенту. Ваше здоровье — наша главная ценность.
+        </p>
+        <div class="d-flex gap-3">
+            <a href="{% url 'appointment' %}" class="btn btn-danger btn-lg px-4 shadow-sm">
+                <i class="bi bi-calendar-check me-2"></i>Записаться на приём
+            </a>
+            <a href="{% url 'services' %}" class="btn btn-outline-primary btn-lg px-4">
+                Наши услуги
+            </a>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <!-- hospital.jpg перекинула в папку static/images -->
+        <img src="{% static 'images/hospital.jpg' %}"
+             class="img-fluid rounded-4 shadow-lg w-100 object-fit-cover"
+             style="max-height: 400px;"
+             alt="Клиника DragonMed">
+    </div>
+</div>
+
+<hr class="my-5 text-secondary opacity-25">
+<!-- hr (horizontal rule) - вместо justify-content-between -->
+
+<div class="text-center mb-5">
+    <h2 class="fw-bold text-dark">О нашей клинике</h2>
+    <p class="text-muted">Принципы, на которых строится наша работа</p>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-4 text-center">
+        <div class="p-3">
+            <!-- нашла половину иконок когда в bootstrap вбила в поиски иконок - ear -->
+            <i class="bi bi-heart-pulse-fill display-3 text-danger mb-3 d-inline-block"></i>
+            <h4 class="fw-bold">Забота</h4>
+            <p class="text-muted">
+                Уделяем внимание каждому пациенту и создаём максимально комфортную,
+                безстрессовую атмосферу.
+            </p>
+        </div>
+    </div>
+
+    <div class="col-md-4 text-center">
+        <div class="p-3">
+            <i class="bi bi-capsule-pill display-3 text-success mb-3 d-inline-block"></i>
+            <h4 class="fw-bold">Современное лечение</h4>
+            <p class="text-muted">
+                Используем передовые международные протоколы и методы диагностики,
+                доказавшие свою эффективность. А также методы ТКМ для более пожилых пациентов
+            </p>
+        </div>
+    </div>
+
+    <div class="col-md-4 text-center">
+        <div class="p-3">
+            <i class="bi bi-hospital-fill display-3 text-primary mb-3 d-inline-block"></i>
+            <h4 class="fw-bold">Высокое качество</h4>
+            <p class="text-muted">
+                Новейшее экспертное оборудование позволяет проводить точную
+                диагностику на ранних стадиях.
+            </p>
+        </div>
+    </div>
+</div>
+
+<hr class="my-5 text-secondary opacity-25">
+
+
+<div class="text-center mb-4">
+    <h2 class="fw-bold">Наши основные направления</h2>
+    <p class="text-muted">Квалифицированная помощь по ключевым медицинским специальностям</p>
+</div>
+
+<div class="row g-4 mb-3">
+    <div class="col-6 col-md-4 col-lg-2">
+        <div class="card shadow-sm h-100 text-center border-0 bg-white py-3">
+            <div class="card-body">
+                <i class="bi bi-heart-pulse-fill fs-1 text-danger"></i>
+                <h6 class="mt-3 mb-0 fw-bold">Кардиология</h6>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-6 col-md-4 col-lg-2">
+        <div class="card shadow-sm h-100 text-center border-0 bg-white py-3">
+            <div class="card-body">
+                <i class="bi bi-bandaid-fill fs-1 text-primary"></i>
+                <h6 class="mt-3 mb-0 fw-bold">Хирургия</h6>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-6 col-md-4 col-lg-2">
+        <div class="card shadow-sm h-100 text-center border-0 bg-white py-3">
+            <div class="card-body">
+                <i class="bi bi-ear-fill fs-1 text-warning"></i>
+                <h6 class="mt-3 mb-0 fw-bold">ЛОР</h6>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-6 col-md-4 col-lg-2">
+        <div class="card shadow-sm h-100 text-center border-0 bg-white py-3">
+            <div class="card-body">
+                <i class="bi bi-eye-fill fs-1 text-info"></i>
+                <h6 class="mt-3 mb-0 fw-bold">Офтальмология</h6>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-6 col-md-4 col-lg-2">
+        <div class="card shadow-sm h-100 text-center border-0 bg-white py-3">
+            <div class="card-body">
+                <i class="bi bi-universal-access-circle fs-1 text-success"></i>
+                <h6 class="mt-3 mb-0 fw-bold">Травматология</h6>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-6 col-md-4 col-lg-2">
+        <div class="card shadow-sm h-100 text-center border-0 bg-white py-3">
+            <div class="card-body">
+                <i class="bi bi-person-hearts fs-1 text-danger"></i>
+                <h6 class="mt-3 mb-0 fw-bold">Педиатрия</h6>
+            </div>
+        </div>
+    </div>
+</div>
+
+<hr class="my-5 text-secondary opacity-25">
+
+
+<div class="py-4 bg-white rounded-4 shadow-sm mb-5">
+    <h2 class="text-center fw-bold mb-5">DragonMed в цифрах</h2>
+    <div class="row text-center g-4">
+        <div class="col-6 col-md-3">
+            <i class="bi bi-calendar-check display-5 text-primary"></i>
+            <h2 class="fw-bold mt-2 mb-0">12+</h2>
+            <p class="text-muted">лет работы</p>
+        </div>
+        <div class="col-6 col-md-3">
+            <i class="bi bi-people-fill display-5 text-success"></i>
+            <h2 class="fw-bold mt-2 mb-0">2500+</h2>
+            <p class="text-muted">пациентов</p>
+        </div>
+        <div class="col-6 col-md-3">
+            <i class="bi bi-person-badge-fill display-5 text-danger"></i>
+            <!-- если 36:6=6 - подумаем что остальные уволились т.к я только 6 врачей и сделала
+            из-за ForeignKey в models-->
+            <h2 class="fw-bold mt-2 mb-0">36+</h2>
+            <p class="text-muted">врачей-экспертов</p>
+        </div>
+        <div class="col-6 col-md-3">
+            <i class="bi bi-award-fill display-5 text-warning"></i>
+            <h2 class="fw-bold mt-2 mb-0">96%</h2>
+            <p class="text-muted">довольны лечением</p>
+        </div>
+    </div>
+</div>
+
+
+<div class="bg-primary text-white rounded-4 shadow-lg p-5 text-center my-5">
+    <i class="bi bi-heart-fill display-3 mb-3 d-inline-block text-danger"></i>
+    <h2 class="fw-bold">Наша миссия</h2>
+    <p class="lead mt-3 mb-0 mx-auto" style="max-width: 800px;">
+        Мы стремимся сделать высококвалифицированную медицинскую помощь
+        доступной каждому пациенту, сочетая опыт врачей, передовые технологии
+        и искреннее внимание к человеку.
+    </p>
+</div>
+
+<!--я не думала что на bootstrap настолько сильно можно всё упростить, прям всё облегчило в разы -->
+
+{% endblock main %}
+
